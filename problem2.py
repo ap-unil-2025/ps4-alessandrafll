@@ -21,10 +21,14 @@ def create_student_record(name, age, major, gpa):
         >>> create_student_record("Alice", 20, "Computer Science", 3.8)
         {'name': 'Alice', 'age': 20, 'major': 'Computer Science', 'gpa': 3.8}
     """
-    # TODO: Implement this function
-    # Return a dictionary with the provided information
-    pass
-
+    student = {
+        "name": name, 
+        "age": age, 
+        "major": major, 
+        "gpa": gpa
+    }
+    return student
+    
 
 def get_value_safely(dictionary, key, default=None):
     """
@@ -45,6 +49,7 @@ def get_value_safely(dictionary, key, default=None):
         >>> get_value_safely(d, 'c', 'Not found')
         'Not found'
     """
+    return dictionary.get(key, default)
     # TODO: Implement this function
     # Hint: Use the .get() method or check if key in dictionary
     pass
@@ -65,6 +70,10 @@ def merge_dictionaries(dict1, dict2):
         >>> merge_dictionaries({'a': 1, 'b': 2}, {'b': 3, 'c': 4})
         {'a': 1, 'b': 3, 'c': 4}
     """
+    merged = dict1.copy()
+    merged.update(dict2)
+    return merged
+
     # TODO: Implement this function
     # Create a new dictionary with items from both
     pass
@@ -85,13 +94,21 @@ def count_word_frequency(text):
         >>> count_word_frequency("hello world hello")
         {'hello': 2, 'world': 1}
     """
-    # TODO: Implement this function
-    # Steps:
-    # 1. Convert text to lowercase
-    # 2. Remove punctuation (you can use .replace() or import string)
-    # 3. Split into words
-    # 4. Count each word's frequency
-    pass
+    import string
+    text = text.lower()
+    for char in string.punctuation : 
+        text = text.replace(char, "")
+    words = text.split()
+
+    freq = {}
+    for word in words : 
+        if word in freq: 
+            freq[word] += 1
+        else: 
+            freq[word] = 1
+
+    return freq
+
 
 
 def invert_dictionary(dictionary):
@@ -109,6 +126,10 @@ def invert_dictionary(dictionary):
         >>> invert_dictionary({'a': 1, 'b': 2, 'c': 3})
         {1: 'a', 2: 'b', 3: 'c'}
     """
+    inverted = {}
+    for key, value in dictionary.items() : 
+        inverted[value] = key
+    return inverted
     # TODO: Implement this function
     # Create a new dictionary with values as keys and keys as values
     pass
@@ -129,6 +150,13 @@ def filter_dictionary(dictionary, keys_to_keep):
         >>> filter_dictionary({'a': 1, 'b': 2, 'c': 3, 'd': 4}, ['a', 'c'])
         {'a': 1, 'c': 3}
     """
+    filtered = {}
+    for key in dictionary:
+        if key in keys_to_keep:
+            filtered[key] = dictionary[key]
+    
+    return filtered
+
     # TODO: Implement this function
     # Loop through keys_to_keep and add them to result if they exist
     pass
@@ -148,6 +176,13 @@ def group_by_first_letter(words):
         >>> group_by_first_letter(['apple', 'banana', 'apricot', 'blueberry'])
         {'a': ['apple', 'apricot'], 'b': ['banana', 'blueberry']}
     """
+    grouped = {}
+
+    for word in words: 
+        first = word[0]
+        grouped.setdefault(first, []).append(word) # check if first is already in grouped, if not it creates an empty list and then add the word 
+
+    return grouped
     # TODO: Implement this function
     # For each word:
     #   - Get first letter
@@ -175,6 +210,12 @@ def calculate_grades_average(students):
         ... })
         {'Alice': 87.67, 'Bob': 77.67}
     """
+    averages = {}
+    for student, grades in students.items():
+        averages[student] = round( sum(grades)/len(grades), 2) 
+    
+    return averages
+
     # TODO: Implement this function
     # For each student, calculate average of their grades
     # Hint: sum(grades) / len(grades)
@@ -200,6 +241,14 @@ def nested_dict_access(data, keys):
         >>> nested_dict_access(data, ['a', 'x'])
         None
     """
+
+    current = data
+    for key in keys:
+        if isinstance(current, dict) and key in current :  #vérifie si current est bien un dictionnaire et que la clé existe
+            current = current[key]
+        else: 
+            return None
+    return current
     # TODO: Implement this function
     # Start with data, then traverse using each key
     # Return None if any key is missing
