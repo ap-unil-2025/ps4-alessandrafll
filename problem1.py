@@ -19,9 +19,7 @@ def create_number_list(start, end):
         >>> create_number_list(1, 5)
         [1, 2, 3, 4, 5]
     """
-    # TODO: Implement this function
-    # Hint: Use range() and convert to list
-    pass
+    return list(range(start, end + 1))
 
 
 def filter_even_numbers(numbers):
@@ -38,10 +36,8 @@ def filter_even_numbers(numbers):
         >>> filter_even_numbers([1, 2, 3, 4, 5, 6])
         [2, 4, 6]
     """
-    # TODO: Implement this function
-    # You can use a loop or list comprehension
-    pass
-
+    return [n for n in numbers if n % 2 == 0]
+   
 
 def square_numbers(numbers):
     """
@@ -57,9 +53,8 @@ def square_numbers(numbers):
         >>> square_numbers([1, 2, 3, 4])
         [1, 4, 9, 16]
     """
-    # TODO: Implement this function
-    # Hint: Try a list comprehension!
-    pass
+    return [n**2 for n in numbers]
+   
 
 
 def find_max_min(numbers):
@@ -76,6 +71,9 @@ def find_max_min(numbers):
         >>> find_max_min([3, 1, 4, 1, 5, 9, 2, 6])
         (9, 1)
     """
+    max_value = max(numbers)
+    min_value = min(numbers)
+    return (max_value, min_value )
     # TODO: Implement this function
     # You can use max() and min() built-in functions
     pass
@@ -95,6 +93,12 @@ def remove_duplicates(items):
         >>> remove_duplicates([1, 2, 2, 3, 4, 3, 5])
         [1, 2, 3, 4, 5]
     """
+    result = []
+    for n in items : 
+        if n not in result: 
+            result.append(n)
+    return result
+    
     # TODO: Implement this function
     # Hint: You can use a loop and check if item is already in result list
     # Or convert to set and back to list (but this doesn't preserve order)
@@ -119,9 +123,14 @@ def merge_lists(list1, list2):
         >>> merge_lists([1, 2], [10, 20, 30, 40])
         [1, 10, 2, 20, 30, 40]
     """
-    # TODO: Implement this function
-    # Hint: Use a loop with index, handle different lengths
-    pass
+    result = []
+    for i in range(max(len(list1), len(list2))):
+        if i < len(list1): 
+            result.append(list1[i])
+        if i < len(list2):
+            result.append(list2[i])
+    return result
+    
 
 
 def list_statistics(numbers):
@@ -141,6 +150,14 @@ def list_statistics(numbers):
     if not numbers:
         return None
 
+    stats = {
+        "sum": sum(numbers),
+        "average": sum(numbers)/len(numbers),
+        "count": len(numbers),
+        "max": max(numbers),
+        "min": min(numbers)
+    }
+    return stats
     # TODO: Implement this function
     # Calculate and return a dictionary with the statistics
     pass
@@ -161,6 +178,10 @@ def chunk_list(items, chunk_size):
         >>> chunk_list([1, 2, 3, 4, 5, 6, 7], 3)
         [[1, 2, 3], [4, 5, 6], [7]]
     """
+    result = []
+    for i in range(0, len(items), chunk_size):
+        result.append(items[i:i + chunk_size])
+    return result
     # TODO: Implement this function
     # Hint: Use list slicing in a loop
     pass
